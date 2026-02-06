@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cupboard Chef</title>
+  <meta name="description" content="Offline-capable recipe suggester using your pantry ingredients.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Cupboard Chef</h1>
+    <p>Tell us what is in your cupboard and get practical recipe ideas instantly.</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="pantry-heading" class="panel">
+      <h2 id="pantry-heading">Your pantry</h2>
+      <label for="ingredient-input">Add ingredient</label>
+      <div class="inline-controls">
+        <input id="ingredient-input" type="text" placeholder="e.g., chickpeas, tomatoes, cumin" autocomplete="off">
+        <button id="add-ingredient" type="button">Add</button>
+      </div>
+      <p class="hint">Tip: press Enter to add quickly.</p>
+      <ul id="pantry-list" class="chip-list" aria-live="polite"></ul>
+    </section>
+
+    <section aria-labelledby="prefs-heading" class="panel">
+      <h2 id="prefs-heading">Preferences</h2>
+      <fieldset>
+        <legend>Dietary choices</legend>
+        <label><input type="checkbox" id="pref-vegetarian"> Vegetarian</label>
+        <label><input type="checkbox" id="pref-vegan"> Vegan</label>
+        <label><input type="checkbox" id="pref-glutenfree"> Gluten-free</label>
+      </fieldset>
+
+      <label for="pref-spice">Spice level</label>
+      <select id="pref-spice">
+        <option value="any">Any</option>
+        <option value="mild">Mild</option>
+        <option value="medium">Medium</option>
+        <option value="hot">Hot</option>
+      </select>
+
+      <label for="pref-time">Max time (minutes)</label>
+      <input id="pref-time" type="number" min="10" max="180" step="5" value="45">
+
+      <div class="inline-controls">
+        <button id="reset-data" type="button" class="danger">Reset data</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="results-heading" class="panel">
+      <h2 id="results-heading">Recipe suggestions</h2>
+      <p id="result-summary" aria-live="polite"></p>
+      <div id="recipe-results"></div>
+    </section>
+
+    <section aria-labelledby="about-heading" class="panel">
+      <h2 id="about-heading">About / How scoring works</h2>
+      <p>Each recipe gets a deterministic score based on ingredient overlap, preference matches, and missing core ingredients.</p>
+      <ul>
+        <li><strong>Ingredient overlap:</strong> Higher when more required ingredients are in your pantry.</li>
+        <li><strong>Preferences:</strong> Bonus for matching dietary filters, spice preference, and time limit.</li>
+        <li><strong>Core ingredients penalty:</strong> Missing key items lowers ranking unless a listed substitute is available.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

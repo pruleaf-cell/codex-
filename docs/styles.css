@@ -1,0 +1,54 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f7fb;
+  --panel: #ffffff;
+  --ink: #1f2937;
+  --muted: #4b5563;
+  --accent: #14532d;
+  --danger: #991b1b;
+  --ring: #1d4ed8;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.4;
+}
+.site-header, main { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+.panel {
+  background: var(--panel);
+  border-radius: 0.6rem;
+  padding: 1rem;
+  margin: 0 0 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+.inline-controls { display: flex; gap: .5rem; flex-wrap: wrap; }
+input, select, button {
+  font: inherit;
+  padding: .55rem .7rem;
+  border: 1px solid #cbd5e1;
+  border-radius: .45rem;
+}
+input[type="text"] { flex: 1; min-width: 220px; }
+button { cursor: pointer; background: #f8fafc; }
+button:hover { background: #e2e8f0; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid var(--ring);
+  outline-offset: 1px;
+}
+.danger { border-color: #fecaca; color: var(--danger); }
+.hint { color: var(--muted); margin: .4rem 0; }
+fieldset { border: 1px solid #e2e8f0; border-radius: .5rem; padding: .5rem .8rem; margin-bottom: .7rem; }
+fieldset label { display: inline-flex; align-items: center; gap: .3rem; margin-right: 1rem; }
+.chip-list { list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; }
+.chip-list li { background: #dbeafe; padding: .35rem .6rem; border-radius: 999px; }
+.recipe-card { border: 1px solid #e2e8f0; border-radius: .5rem; padding: .8rem; margin-bottom: .8rem; }
+.meta { color: var(--muted); font-size: .92rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; padding: 0; list-style: none; }
+.tags li { background: #ecfccb; border-radius: 999px; padding: .2rem .6rem; }
+@media (min-width: 900px) {
+  main { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  main .panel:nth-child(3), main .panel:nth-child(4) { grid-column: span 2; }
+}
